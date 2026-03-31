@@ -1,0 +1,53 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+    struct Processor
+    {
+        string name;
+        string company;
+        double frequency;
+        int contacts;
+       
+    };
+
+    int main() {
+        int n;
+        cout << "Enter the number of processor: ";
+        cin >> n;
+         vector<Processor>processors(n);
+        for (int i = 0; i < n; i++) {
+            cout << "Procesor #" << i + 1 << endl;
+            cout << "Name: ";
+            cin >> processors[i].name;
+
+            cout << "Company: ";
+            cin >> processors[i].company;
+
+            cout << "Frequency (GHz): ";
+            cin >> processors[i].frequency;
+
+            cout << "Number of contacts: ";
+            cin >> processors[i].contacts;
+        }
+        int indexMaxAMD = -1;
+        double maxFreq = 0;
+        for (int i = 0; i < n; i++) {
+            if (processors[i].company == "AMD") {
+                if (processors[i].frequency > maxFreq) {
+                    maxFreq = processors[i].frequency;
+                    indexMaxAMD = i;
+                }
+            }
+        }
+        if (indexMaxAMD != -1) 
+        {
+            processors[indexMaxAMD].name = "Duron";
+        }
+        cout << "List of microprocessors:";
+        for (int i = 0; i < n; i++) {
+            cout << "Name: " << processors[i].name << endl;
+            cout << "Company: " << processors[i].company << endl;
+            cout << "Frequency: " << processors[i].frequency << " GHz" << endl;
+            cout << "Contacts: " << processors[i].contacts << endl;
+        }
+    }
